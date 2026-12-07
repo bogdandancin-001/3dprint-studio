@@ -107,10 +107,10 @@
                         <div class="stats-box">
                             <div class="stat-line"><span>Габариты (Ш×Г×В):</span><strong id="dimText">0 × 0 × 0 мм</strong></div>
                             <div class="stat-line"><span>Объём сетки:</span><strong id="volText">0 см³</strong></div>
-                            <div class="stat-line"><span>Оценка веса детали:</span><strong id="weightText">0 г</strong></div>
-                            <div class="stat-line"><span>Оценка времени:</span><strong id="timeText">0 мин</strong></div>
-                            <div class="price-total">От: <span id="totalPriceText">0</span> ₽</div>
-                            <small id="subNote" style="color: #94a3b8;">Без учёта поддержек (мин. заказ 100 ₽). Самовывоз — 0 ₽.</small>
+                            <div class="stat-line"><span>Примерный вес:</span><strong id="weightText">0 г</strong></div>
+                            <div class="stat-line"><span>Примерное время:</span><strong id="timeText">0 мин</strong></div>
+                            <div class="price-total">Примерно от: <span id="totalPriceText">0</span> ₽</div>
+                            <small id="subNote" style="color: #94a3b8;">Цена неточная и рассчитывается примерно — чёткая цена будет озвучена при заказе (мин. 100 ₽). Самовывоз — 0 ₽.</small>
                         </div>
 
                         <div class="form-group">
@@ -170,9 +170,9 @@
                     </details>
 
                     <details class="calc-faq-item">
-                        <summary>Считает ли калькулятор поддержки?</summary>
+                        <summary>Почему цена в калькуляторе примерная?</summary>
                         <div class="calc-faq-body">
-                            Нет, калькулятор считает только саму деталь (4 стенки по 1.6 мм и выбранное заполнение). Если у модели есть нависания и понадобятся поддержки, мы проверим их в слайсере и согласуем итоговую стоимость перед печатью.
+                            Цена неточная и рассчитывается примерно по объёму модели — без учёта поддержек. Чёткая цена будет озвучена при заказе после проверки файла.
                         </div>
                     </details>
 
@@ -286,8 +286,8 @@
                 const delOpt = deliverySelect.options[deliverySelect.selectedIndex];
                 const isPickup = delOpt.dataset.type === 'pickup';
                 document.getElementById('subNote').textContent = isPickup
-                    ? 'Без учёта поддержек (мин. заказ 100 ₽). Самовывоз — 0 ₽.'
-                    : 'Без учёта поддержек (мин. заказ 100 ₽). Доставка оценивается отдельно.';
+                    ? 'Цена неточная и рассчитывается примерно — чёткая цена будет озвучена при заказе (мин. 100 ₽). Самовывоз — 0 ₽.'
+                    : 'Цена неточная и рассчитывается примерно — чёткая цена будет озвучена при заказе (мин. 100 ₽). Доставка оценивается отдельно.';
 
                 if (modelVolumeCm3 <= 0) {
                     document.getElementById('volText').textContent = '0 см³';
@@ -297,11 +297,12 @@
                     return;
                 }
 
-                const partFactor = 0.85 + 0.65 * (infill / 100);
+                // Примерная оценка веса детали без поддержек (увеличена в ~2 раза к прошлому варианту)
+                const partFactor = 1.7 + 1.3 * (infill / 100);
                 const weightGrams = Math.max(1, modelVolumeCm3 * partFactor * density);
                 const rawPrice = Math.round(weightGrams * pricePerGram);
                 const finalPrice = Math.max(100, rawPrice);
-                const estMinutes = Math.max(20, Math.round(weightGrams * 3.5));
+                const estMinutes = Math.max(25, Math.round(weightGrams * 4.2));
 
                 document.getElementById('volText').textContent = modelVolumeCm3.toFixed(1) + ' см³';
                 document.getElementById('weightText').textContent = weightGrams.toFixed(1) + ' г';
