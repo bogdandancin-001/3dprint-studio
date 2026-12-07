@@ -77,9 +77,9 @@
                         <div class="form-group">
                             <label for="materialSelect">Материал пластика</label>
                             <select id="materialSelect">
-                                <option value="PETG" data-price="10" data-density="1.27">PETG — прочный, для механизмов и быта (10 ₽/г)</option>
-                                <option value="PLA" data-price="8" data-density="1.24">PLA — для макетов, корпусов и декора (8 ₽/г)</option>
-                                <option value="TPU" data-price="18" data-density="1.21">TPU — гибкий, как плотная резина (18 ₽/г)</option>
+                                <option value="PETG" data-price="5" data-density="1.27">PETG — прочный, для механизмов и быта (5 ₽/г)</option>
+                                <option value="PLA" data-price="4" data-density="1.24">PLA — для макетов, корпусов и декора (4 ₽/г)</option>
+                                <option value="TPU" data-price="9" data-density="1.21">TPU — гибкий, как плотная резина (9 ₽/г)</option>
                             </select>
                         </div>
 
@@ -110,7 +110,7 @@
                             <div class="stat-line"><span>Оценка веса детали:</span><strong id="weightText">0 г</strong></div>
                             <div class="stat-line"><span>Оценка времени:</span><strong id="timeText">0 мин</strong></div>
                             <div class="price-total">От: <span id="totalPriceText">0</span> ₽</div>
-                            <small id="subNote" style="color: #94a3b8;">Без учёта поддержек (мин. заказ 150 ₽). Самовывоз — 0 ₽.</small>
+                            <small id="subNote" style="color: #94a3b8;">Без учёта поддержек (мин. заказ 100 ₽). Самовывоз — 0 ₽.</small>
                         </div>
 
                         <div class="form-group">
@@ -136,21 +136,21 @@
 
                 <div class="materials-cards">
                     <div class="mat-card">
-                        <span class="mat-badge">8 ₽ / г • Жёсткий и точный</span>
+                        <span class="mat-badge">4 ₽ / г • Жёсткий и точный</span>
                         <h3>PLA — макеты, корпуса и быт</h3>
                         <p>Хорошо держит мелкие детали и ровную поверхность. Подходит для органайзеров, коробок, макетов, прототипов и креплений без нагрева и сильных ударов.</p>
                         <div class="mat-note">Не ставьте в салон авто летом и рядом с горячими радиаторами — при нагреве выше ~55 °C теряет жёсткость.</div>
                     </div>
 
                     <div class="mat-card mat-card-accent">
-                        <span class="mat-badge">10 ₽ / г • Прочный и стойкий</span>
+                        <span class="mat-badge">5 ₽ / г • Прочный и стойкий</span>
                         <h3>PETG — механизмы, крепёж и улица</h3>
                         <p>Менее хрупкий, чем PLA, устойчив к влаге и перепадам температур. Подходит для шестерён, кронштейнов, корпусов электроники и деталей для техники.</p>
                         <div class="mat-note">Самый практичный вариант для функциональных деталей, которые работают под нагрузкой.</div>
                     </div>
 
                     <div class="mat-card">
-                        <span class="mat-badge">18 ₽ / г • Гибкий эластомер</span>
+                        <span class="mat-badge">9 ₽ / г • Гибкий эластомер</span>
                         <h3>TPU — демпферы, прокладки и защита</h3>
                         <p>Гнётся и амортизирует вместо того, чтобы треснуть. Хорош для вибродемпферов, уплотнителей, бамперов, ножек под технику и мягких накладок.</p>
                         <div class="mat-note">Печатается медленнее жёстких пластиков, но отлично гасит вибрации и удары.</div>
@@ -286,8 +286,8 @@
                 const delOpt = deliverySelect.options[deliverySelect.selectedIndex];
                 const isPickup = delOpt.dataset.type === 'pickup';
                 document.getElementById('subNote').textContent = isPickup
-                    ? 'Без учёта поддержек (мин. заказ 150 ₽). Самовывоз — 0 ₽.'
-                    : 'Без учёта поддержек (мин. заказ 150 ₽). Доставка оценивается отдельно.';
+                    ? 'Без учёта поддержек (мин. заказ 100 ₽). Самовывоз — 0 ₽.'
+                    : 'Без учёта поддержек (мин. заказ 100 ₽). Доставка оценивается отдельно.';
 
                 if (modelVolumeCm3 <= 0) {
                     document.getElementById('volText').textContent = '0 см³';
@@ -297,12 +297,11 @@
                     return;
                 }
 
-                // Оценка только самой детали (4 стенки 1.6 мм + заполнение), без поддержек
-                const partFactor = 1.9 + 1.1 * (infill / 100);
+                const partFactor = 0.85 + 0.65 * (infill / 100);
                 const weightGrams = Math.max(1, modelVolumeCm3 * partFactor * density);
                 const rawPrice = Math.round(weightGrams * pricePerGram);
-                const finalPrice = Math.max(150, rawPrice);
-                const estMinutes = Math.max(20, Math.round(weightGrams * 4.6));
+                const finalPrice = Math.max(100, rawPrice);
+                const estMinutes = Math.max(20, Math.round(weightGrams * 3.5));
 
                 document.getElementById('volText').textContent = modelVolumeCm3.toFixed(1) + ' см³';
                 document.getElementById('weightText').textContent = weightGrams.toFixed(1) + ' г';
