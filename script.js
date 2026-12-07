@@ -102,3 +102,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 });
+document.addEventListener('DOMContentLoaded', () => {
+    const headerContainer = document.querySelector('header .container');
+    const nav = document.querySelector('header nav');
+    if (!headerContainer || !nav) return;
+
+    const burger = document.createElement('button');
+    burger.className = 'burger-btn';
+    burger.setAttribute('aria-label', 'Открыть меню');
+    burger.innerHTML = '☰';
+
+    const ctaBtn = headerContainer.querySelector('.btn');
+    headerContainer.insertBefore(burger, ctaBtn || null);
+
+    burger.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('open');
+        burger.innerHTML = isOpen ? '✕' : '☰';
+    });
+});
