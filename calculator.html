@@ -7,39 +7,44 @@
     <title>3D-Калькулятор стоимости печати | 3DPrint Studio</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        .calc-section { padding: 140px 0 80px; }
-        .calc-wrapper { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: start; margin-top: 32px; }
-        .viewer-card { background: #0d111a; border: 1px solid rgba(255,255,255,0.1); border-radius: 22px; padding: 20px; position: relative; }
-        #stlViewer { width: 100%; height: 420px; border-radius: 14px; overflow: hidden; background: radial-gradient(circle at center, #141b29 0%, #090c12 100%); cursor: grab; }
+        .calc-section { padding: 116px 0 56px; }
+        .calc-wrapper { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: start; margin-top: 28px; }
+        .viewer-card { background: #0d111a; border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; padding: 18px; }
+        #stlViewer { width: 100%; height: 390px; border-radius: 12px; overflow: hidden; background: radial-gradient(circle at center, #141b29 0%, #090c12 100%); cursor: grab; touch-action: none; }
         #stlViewer:active { cursor: grabbing; }
-        .viewer-hint { display: flex; justify-content: space-between; font-size: 12px; color: #64748b; margin-top: 10px; padding: 0 4px; }
-        .file-upload-box { margin-top: 16px; border: 2px dashed rgba(0, 210, 255, 0.35); border-radius: 14px; padding: 16px; text-align: center; cursor: pointer; transition: 0.25s; background: rgba(0, 210, 255, 0.03); display: block; color: #00d2ff; font-weight: 600; font-size: 14px; }
+        .viewer-hint { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #64748b; margin-top: 10px; padding: 0 4px; }
+        .file-upload-box { margin-top: 14px; border: 1.5px dashed rgba(0, 210, 255, 0.4); border-radius: 12px; padding: 14px; text-align: center; cursor: pointer; transition: 0.2s; background: rgba(0, 210, 255, 0.03); display: block; color: #00d2ff; font-weight: 600; font-size: 14px; }
         .file-upload-box:hover { background: rgba(0, 210, 255, 0.08); border-color: #00d2ff; }
-        .calc-panel { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 18px; }
-        .form-group label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 8px; }
-        .form-group select, .form-group input[type="text"], .form-group textarea { width: 100%; background: #0d111a; border: 1px solid rgba(255,255,255,0.12); color: #fff; padding: 12px 14px; border-radius: 12px; font-size: 14px; outline: none; }
+        .calc-panel { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 15px; }
+        .calc-panel h3 { font-size: 20px; }
+        .form-group label { display: block; font-size: 13px; color: #94a3b8; margin-bottom: 6px; }
+        .form-group select, .form-group input[type="text"], .form-group textarea { width: 100%; background: #0d111a; border: 1px solid rgba(255,255,255,0.12); color: #fff; padding: 11px 13px; border-radius: 10px; font-size: 14px; outline: none; font-family: inherit; }
         .form-group select:focus, .form-group input:focus, .form-group textarea:focus { border-color: #00d2ff; }
-        .range-row { display: flex; align-items: center; gap: 14px; }
+        .range-row { display: flex; align-items: center; gap: 12px; }
         .range-row input[type="range"] { flex: 1; accent-color: #00d2ff; }
-        .stats-box { background: rgba(0, 210, 255, 0.05); border: 1px solid rgba(0, 210, 255, 0.18); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+        .stats-box { background: rgba(0, 210, 255, 0.05); border: 1px solid rgba(0, 210, 255, 0.18); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 7px; font-size: 14px; }
         .stat-line { display: flex; justify-content: space-between; color: #cbd5e1; }
-        .price-total { font-size: 24px; font-weight: 800; color: #00d2ff; margin-top: 6px; }
+        .price-total { font-size: 22px; font-weight: 700; color: #00d2ff; margin-top: 4px; }
         .warning-box { display: none; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.4); color: #fca5a5; padding: 12px 14px; border-radius: 12px; font-size: 13px; line-height: 1.5; }
-        @media (max-width: 900px) { .calc-wrapper { grid-template-columns: 1fr; } #stlViewer { height: 320px; } }
+        @media (max-width: 900px) {
+            .calc-section { padding: 98px 0 40px; }
+            .calc-wrapper { grid-template-columns: 1fr; gap: 20px; }
+            #stlViewer { height: 270px; }
+            .calc-panel { padding: 18px; }
+        }
     </style>
 </head>
 <body>
 
     <header>
         <div class="container">
-            <div class="logo">3D<span>Print</span></div>
+            <a href="index.html" class="logo">3D<span>Print</span></a>
             <nav>
                 <ul>
                     <li><a href="index.html">Главная</a></li>
                     <li><a href="projects.html">Проекты</a></li>
                     <li><a href="calculator.html">3D-Калькулятор</a></li>
                     <li><a href="about.html">О мастерской</a></li>
-                    <li><a href="faq.html">FAQ</a></li>
                     <li><a href="contact.html">Контакты</a></li>
                 </ul>
             </nav>
@@ -51,17 +56,17 @@
         <section class="calc-section">
             <div class="container">
                 <h1 class="section-title">3D-просмотр и расчёт стоимости</h1>
-                <p style="text-align: center; color: #94a3b8; margin-top: -16px;">Рабочая область 1:1 Creality Ender-3 V3 SE (220 × 220 × 250 мм)</p>
+                <p class="section-subtitle">Рабочая область 1:1 Creality Ender-3 V3 SE — 220 × 220 × 250 мм (клетка сетки = 10 мм)</p>
 
                 <div class="calc-wrapper">
                     <div class="viewer-card">
                         <div id="stlViewer"></div>
                         <div class="viewer-hint">
-                            <span>Стол: 220 × 220 мм (клетка = 10 мм)</span>
+                            <span>Вращение: левая кнопка / палец</span>
                             <span>Макс. высота Z: 250 мм</span>
                         </div>
                         <label class="file-upload-box" for="stlInput">
-                            📁 Выбрать файл .STL <span id="fileNameLabel">(сейчас: файл не выбран)</span>
+                            📁 Выбрать файл .STL <span id="fileNameLabel">(файл не выбран)</span>
                         </label>
                         <input type="file" id="stlInput" accept=".stl" style="display: none;">
                     </div>
@@ -70,43 +75,42 @@
                         <h3>Параметры печати</h3>
 
                         <div class="form-group">
-                            <label for="materialSelect">Материал пластика:</label>
+                            <label for="materialSelect">Материал пластика</label>
                             <select id="materialSelect">
-                                <option value="PETG" data-price="10" data-density="1.27">PETG (Прочный, для механизмов — 10 ₽/г)</option>
-                                <option value="PLA" data-price="8" data-density="1.24">PLA (Экологичный, для макетов и декора — 8 ₽/г)</option>
-                                <option value="TPU" data-price="18" data-density="1.21">TPU (Гибкий, как плотная резина — 18 ₽/г)</option>
+                                <option value="PETG" data-price="10" data-density="1.27">PETG — прочный, для механизмов и быта (10 ₽/г)</option>
+                                <option value="PLA" data-price="8" data-density="1.24">PLA — для макетов, корпусов и декора (8 ₽/г)</option>
+                                <option value="TPU" data-price="18" data-density="1.21">TPU — гибкий, как плотная резина (18 ₽/г)</option>
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label for="infillRange">Заполнение (плотность): <strong id="infillVal" style="color: #00d2ff;">20%</strong></label>
+                            <label for="infillRange">Заполнение внутри детали: <strong id="infillVal" style="color: #00d2ff;">20%</strong></label>
                             <div class="range-row">
                                 <input type="range" id="infillRange" min="10" max="100" step="5" value="20">
                             </div>
                         </div>
 
                         <div class="form-group">
-                            <label for="deliverySelect">Способ получения:</label>
+                            <label for="deliverySelect">Способ получения</label>
                             <select id="deliverySelect">
-                                <option value="Самовывоз (Тульская обл., Венёвский р-н, д. Дедиловские Выселки)" data-cost="0">Самовывоз (Венёвский р-н, д. Дедиловские Выселки)</option>
+                                <option value="Самовывоз (Тульская обл., Венёвский р-н, д. Дедиловские Выселки)" data-cost="0">Самовывоз (д. Дедиловские Выселки — 0 ₽)</option>
                                 <option value="СДЭК (до ПВЗ / курьером)" data-cost="350">СДЭК по РФ (от ~350 ₽)</option>
                                 <option value="Почта России" data-cost="300">Почта России (от ~300 ₽)</option>
                                 <option value="Яндекс Доставка" data-cost="350">Яндекс Доставка (от ~350 ₽)</option>
                             </select>
-                            <small style="color: #64748b; display: block; margin-top: 6px;">Бесплатно при самовывозе (Тульская обл., Венёвский р-н, д. Дедиловские Выселки)</small>
                         </div>
 
                         <div id="sizeWarning" class="warning-box">
-                            ⚠️ Габариты модели превышают рабочую область Creality Ender-3 V3 SE (220 × 220 × 250 мм). Мы сможем разрезать деталь на части при печати — просто отправьте заявку!
+                            ⚠️ Деталь выходит за пределы стола 220 × 220 × 250 мм. Можем разделить её на части с пазами под сборку — просто отправьте заявку с моделью.
                         </div>
 
                         <div class="stats-box">
                             <div class="stat-line"><span>Габариты (Ш×Г×В):</span><strong id="dimText">0 × 0 × 0 мм</strong></div>
                             <div class="stat-line"><span>Объём пластика:</span><strong id="volText">0 см³</strong></div>
                             <div class="stat-line"><span>Расчётный вес:</span><strong id="weightText">0 г</strong></div>
-                            <div class="stat-line"><span>Время печати:</span><strong id="timeText">0 мин</strong></div>
+                            <div class="stat-line"><span>Примерное время:</span><strong id="timeText">0 мин</strong></div>
                             <div class="price-total">Печать: <span id="totalPriceText">0</span> ₽</div>
-                            <small id="subNote" style="color: #64748b;">Самовывоз — 0 ₽ (мин. заказ 150 ₽)</small>
+                            <small id="subNote" style="color: #64748b;">Самовывоз — 0 ₽ (минимальный заказ 150 ₽)</small>
                         </div>
 
                         <div class="form-group">
@@ -116,100 +120,78 @@
                             <input type="text" id="calcContact" placeholder="Telegram (@username) или телефон" required>
                         </div>
                         <div class="form-group">
-                            <textarea id="calcComment" rows="2" placeholder="Комментарий (цвет, количество штук, адрес ПВЗ)"></textarea>
+                            <textarea id="calcComment" rows="2" placeholder="Цвет, количество экземпляров, город или адрес ПВЗ"></textarea>
                         </div>
 
-                        <button type="submit" id="calcSubmitBtn" class="btn" style="width: 100%; border: none; cursor: pointer;">Отправить заявку и модель</button>
+                        <button type="submit" id="calcSubmitBtn" class="btn" style="width: 100%;">Отправить заявку и модель</button>
                     </form>
                 </div>
             </div>
         </section>
 
-        <section style="padding: 0 0 90px;">
+        <section class="calc-guide-section">
             <div class="container">
-                <h2 class="section-title" style="font-size: 26px; margin-bottom: 28px;">Частые вопросы по расчёту и STL</h2>
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px;">
-                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 20px;">
-                        <strong style="color: #00d2ff; display: block; margin-bottom: 8px;">Какое заполнение выбрать?</strong>
-                        <p style="color: #94a3b8; font-size: 14px; line-height: 1.6; margin: 0;">Для макетов и корпусов без нагрузки хватает 15–20%. Для креплений и шестерён ставьте 40–60%, а 100% нужно только для максимально нагруженных деталей.</p>
+                <h2 class="section-title">Как выбрать пластик и параметры под задачу</h2>
+                <p class="section-subtitle">Короткая памятка, чтобы подобрать материал под условия работы детали и не переплачивать за лишнюю плотность</p>
+
+                <div class="materials-cards">
+                    <div class="mat-card">
+                        <span class="mat-badge">8 ₽ / г • Жёсткий и точный</span>
+                        <h3>PLA — макеты, корпуса и быт</h3>
+                        <p>Хорошо держит мелкие детали и ровную поверхность. Подходит для органайзеров, коробок, макетов, прототипов и креплений без нагрева и сильных ударов.</p>
+                        <div class="mat-note">Не ставьте в салон авто летом и рядом с горячими радиаторами — при нагреве выше ~55 °C теряет жёсткость.</div>
                     </div>
-                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 20px;">
-                        <strong style="color: #00d2ff; display: block; margin-bottom: 8px;">Насколько точна цена в калькуляторе?</strong>
-                        <p style="color: #94a3b8; font-size: 14px; line-height: 1.6; margin: 0;">Калькулятор считает по объёму геометрии. После отправки файла мы проверим его в слайсере (нужны ли поддержки) и подтвердим финальную стоимость.</p>
+
+                    <div class="mat-card mat-card-accent">
+                        <span class="mat-badge">10 ₽ / г • Прочный и стойкий</span>
+                        <h3>PETG — механизмы, крепёж и улица</h3>
+                        <p>Менее хрупкий, чем PLA, устойчив к влаге и перепадам температур. Подходит для шестерён, кронштейнов, корпусов электроники и деталей для техники.</p>
+                        <div class="mat-note">Самый практичный вариант для функциональных деталей, которые работают под нагрузкой.</div>
                     </div>
-                    <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 20px;">
-                        <strong style="color: #00d2ff; display: block; margin-bottom: 8px;">Модель не влезает в 220×220×250 мм?</strong>
-                        <p style="color: #94a3b8; font-size: 14px; line-height: 1.6; margin: 0;">Всё равно присылайте заявку — мы разрежем модель на части с пазами под склейку или отмасштабируем под ваши задачи.</p>
+
+                    <div class="mat-card">
+                        <span class="mat-badge">18 ₽ / г • Гибкий эластомер</span>
+                        <h3>TPU — демпферы, прокладки и защита</h3>
+                        <p>Гнётся и амортизирует вместо того, чтобы треснуть. Хорош для вибродемпферов, уплотнителей, бамперов, ножек под технику и мягких накладок.</p>
+                        <div class="mat-note">Печатается медленнее жёстких пластиков, но отлично гасит вибрации и удары.</div>
                     </div>
+                </div>
+
+                <div class="calc-faq-list">
+                    <details class="calc-faq-item" open>
+                        <summary>Какой процент заполнения выбрать?</summary>
+                        <div class="calc-faq-body">
+                            <ul>
+                                <li><strong>15–20%</strong> — макеты, коробочки, декоративные детали и лёгкие органайзеры.</li>
+                                <li><strong>40–60%</strong> — корпуса, кронштейны, переходники и детали со средней нагрузкой.</li>
+                                <li><strong>80–100%</strong> — шестерёнки, втулки, тяговые узлы и детали с резьбой или стяжкой.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="calc-faq-item">
+                        <summary>Насколько точен расчёт в калькуляторе?</summary>
+                        <div class="calc-faq-body">
+                            Калькулятор прикидывает объём геометрии и вес пластика. Итоговая цена может немного измениться после проверки модели в слайсере (если понадобятся поддержки под нависающие свесы или сложная ориентация) — финальную сумму всегда согласуем до печати.
+                        </div>
+                    </details>
+
+                    <details class="calc-faq-item">
+                        <summary>Что делать, если деталь больше 220 × 220 × 250 мм?</summary>
+                        <div class="calc-faq-body">
+                            Загрузите файл и напишите в комментарии: можно разделить модель на несколько частей с замками/пазами под склейку или уменьшить масштаб под размер стола.
+                        </div>
+                    </details>
+
+                    <details class="calc-faq-item">
+                        <summary>Нет готового .STL — поможете начертить?</summary>
+                        <div class="calc-faq-body">
+                            Да, можем спроектировать деталь по размерам, эскизу или сломанному образцу. Перейдите в раздел <a href="contact.html" style="color: #00d2ff;">«Контакты»</a> и опишите задачу.
+                        </div>
+                    </details>
                 </div>
             </div>
         </section>
-        <!-- Шпаргалка по выбору пластика под калькулятором -->
-<section class="calc-guide-section">
-    <div class="container">
-        <h2 class="section-title">Как выбрать пластик и параметры под вашу задачу</h2>
-        <p class="section-subtitle">Краткая памятка перед оформлением заказа — поможет не переплатить за лишнюю прочность и получить нужный результат</p>
-
-        <!-- Сравнительные карточки материалов -->
-        <div class="materials-cards">
-            <div class="mat-card">
-                <div class="mat-badge">8 ₽ / г • Базовый</div>
-                <h3>PLA — для макетов и дома</h3>
-                <p>Жёсткий, аккуратный и самый доступный пластик. Идеален для корпусов в помещении, органайзеров, фигурок, кронштейнов без нагрева и прототипов.</p>
-                <span class="mat-note">⚠️ Не подходит для авто и деталей рядом с батареями (размягчается при +55 °C).</span>
-            </div>
-
-            <div class="mat-card mat-card-accent">
-                <div class="mat-badge">10 ₽ / г • Универсальный</div>
-                <h3>PETG — для прочных узлов</h3>
-                <p>Ударопрочный, влагостойкий и термостойкий (до +75 °C) пластик. Лучший выбор для шестерён, креплений, автодеталей, корпусов электроники и уличных изделий.</p>
-                <span class="mat-note">✅ Оптимальный баланс цены, прочности и долговечности.</span>
-            </div>
-
-            <div class="mat-card">
-                <div class="mat-badge">18 ₽ / г • Эластичный</div>
-                <h3>TPU — гибкий как резина</h3>
-                <p>Износостойкий эластомер (жёсткость 95A). Не ломается при сжатии и ударах. Подходит для вибродемпферов, прокладок, пыльников, защитных бамперов и ножек.</p>
-                <span class="mat-note">🔧 Гасит вибрации и выдерживает многократные изгибы.</span>
-            </div>
-        </div>
-
-        <!-- Раскрывающиеся ответы на частые вопросы (аккордеон) -->
-        <div class="calc-faq-list">
-            <details class="calc-faq-item" open>
-                <summary>Какой процент заполнения (Infill) выбрать в калькуляторе?</summary>
-                <div class="calc-faq-body">
-                    <ul>
-                        <li><strong>15–20% (Стандарт):</strong> декоративные детали, макеты, лёгкие коробочки и органайзеры без нагрузки.</li>
-                        <li><strong>40–60% (Усиленный):</strong> кронштейны, крепления, корпуса электроники, бытовые запчасти.</li>
-                        <li><strong>80–100% (Монолит):</strong> шестерни, втулки, силовые элементы под болтовую затяжку и ударные нагрузки.</li>
-                    </ul>
-                </div>
-            </details>
-
-            <details class="calc-faq-item">
-                <summary>Какая максимальная величина детали возможна?</summary>
-                <div class="calc-faq-body">
-                    Рабочая область печати составляет <strong>220 × 220 × 250 мм</strong>. Если ваша модель больше этих габаритов, мы можем разделить её на несколько частей с замками/пазами под склейку или болтовое соединение — просто прикрепите файл и напишите об этом в комментарии.
-                </div>
-            </details>
-
-            <details class="calc-faq-item">
-                <summary>Нужны ли поддержки (Supports) и влияют ли они на цену?</summary>
-                <div class="calc-faq-body">
-                    Если у детали есть нависающие элементы под углом более 45° без опоры снизу, принтер строит временные поддержки, которые удаляются после печати. Калькулятор считает чистый объём модели — при наличии сложных поддержек или необходимости доработки модели мы заранее согласуем точную стоимость перед запуском.
-                </div>
-            </details>
-
-            <details class="calc-faq-item">
-                <summary>У меня нет 3D-модели (STL), есть только сломанная деталь или чертёж — поможете?</summary>
-                <div class="calc-faq-body">
-                    Да! Мы выполняем 3D-моделирование по вашим размерам, эскизу, фото или образцу сломанной запчасти. Оставьте заявку на странице <a href="contact.html" style="color: #00d2ff;">Контакты</a>, прикрепите фото/чертёж, и мы рассчитаем стоимость моделирования и печати.
-                </div>
-            </details>
-        </div>
-    </div>
-</section>
     </main>
 
     <footer>
@@ -225,6 +207,8 @@
     <script>
         (function() {
             const container = document.getElementById('stlViewer');
+            if (!container || typeof THREE === 'undefined') return;
+
             const scene = new THREE.Scene();
             const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 2000);
             camera.position.set(220, 190, 240);
@@ -245,7 +229,6 @@
             backLight.position.set(-150, 100, -150);
             scene.add(backLight);
 
-            // Стол Creality Ender-3 V3 SE: 220 x 220 мм, высота 250 мм
             const grid = new THREE.GridHelper(220, 22, 0x00d2ff, 0x1e293b);
             scene.add(grid);
 
@@ -269,7 +252,7 @@
             animate();
 
             window.addEventListener('resize', () => {
-                if (!container.clientWidth) return;
+                if (!container.clientWidth || !container.clientHeight) return;
                 camera.aspect = container.clientWidth / container.clientHeight;
                 camera.updateProjectionMatrix();
                 renderer.setSize(container.clientWidth, container.clientHeight);
@@ -285,7 +268,7 @@
                     p3.fromBufferAttribute(pos, i + 2);
                     sum += p1.dot(p2.cross(p3)) / 6.0;
                 }
-                return Math.abs(sum) / 1000.0; // мм³ -> см³
+                return Math.abs(sum) / 1000.0;
             }
 
             const matSelect = document.getElementById('materialSelect');
@@ -303,8 +286,8 @@
                 const delOpt = deliverySelect.options[deliverySelect.selectedIndex];
                 const delCost = parseFloat(delOpt.dataset.cost);
                 document.getElementById('subNote').textContent = delCost === 0
-                    ? 'Самовывоз — 0 ₽ (мин. заказ 150 ₽)'
-                    : 'Доставка оплачивается отдельно ~' + delCost + ' ₽ (мин. заказ 150 ₽)';
+                    ? 'Самовывоз — 0 ₽ (минимальный заказ 150 ₽)'
+                    : 'Доставка оплачивается отдельно ~' + delCost + ' ₽ (минимальный заказ 150 ₽)';
 
                 if (modelVolumeCm3 <= 0) {
                     document.getElementById('volText').textContent = '0 см³';
@@ -314,7 +297,6 @@
                     return;
                 }
 
-                // Учёт оболочки (стенок) + заполнения
                 const effectiveFill = 0.28 + 0.72 * (infill / 100);
                 const plasticCm3 = modelVolumeCm3 * effectiveFill;
                 const weightGrams = Math.max(0.5, plasticCm3 * density);
@@ -342,7 +324,7 @@
 
                 const b64Reader = new FileReader();
                 b64Reader.onload = () => {
-                    currentFileBase64 = b64Reader.result.split(',')[1] || '';
+                    currentFileBase64 = (b64Reader.result || '').toString().split(',')[1] || '';
                 };
                 b64Reader.readAsDataURL(file);
 
@@ -360,7 +342,6 @@
                     const sizeY = bbox.max.y - bbox.min.y;
                     const sizeZ = bbox.max.z - bbox.min.z;
 
-                    // Ставим модель на центр стола (Y в Three.js = высота Z принтера)
                     const centerX = (bbox.max.x + bbox.min.x) / 2;
                     const centerZ = (bbox.max.z + bbox.min.z) / 2;
                     geometry.translate(-centerX, -bbox.min.y, -centerZ);
@@ -407,7 +388,7 @@
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                         body: JSON.stringify(payload)
                     });
-                    btn.textContent = 'Заказ отправлен! Уведомление уже у нас ✓';
+                    btn.textContent = 'Заказ отправлен ✓';
                     btn.style.background = '#10b981';
                 } catch (err) {
                     btn.textContent = 'Ошибка отправки, попробуйте снова';
