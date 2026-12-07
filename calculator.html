@@ -93,10 +93,10 @@
                         <div class="form-group">
                             <label for="deliverySelect">Способ получения</label>
                             <select id="deliverySelect">
-                                <option value="Самовывоз (Тульская обл., Венёвский р-н, д. Дедиловские Выселки)" data-cost="0">Самовывоз (д. Дедиловские Выселки — 0 ₽)</option>
-                                <option value="СДЭК (до ПВЗ / курьером)" data-cost="350">СДЭК по РФ (от ~350 ₽)</option>
-                                <option value="Почта России" data-cost="300">Почта России (от ~300 ₽)</option>
-                                <option value="Яндекс Доставка" data-cost="350">Яндекс Доставка (от ~350 ₽)</option>
+                                <option value="Самовывоз (Тульская обл., Венёвский р-н, д. Дедиловские Выселки)" data-type="pickup">Самовывоз (д. Дедиловские Выселки — 0 ₽)</option>
+                                <option value="СДЭК (до ПВЗ / курьером)" data-type="delivery">СДЭК по РФ — оценивается отдельно</option>
+                                <option value="Почта России" data-type="delivery">Почта России — оценивается отдельно</option>
+                                <option value="Яндекс Доставка" data-type="delivery">Яндекс Доставка — оценивается отдельно</option>
                             </select>
                         </div>
 
@@ -106,11 +106,11 @@
 
                         <div class="stats-box">
                             <div class="stat-line"><span>Габариты (Ш×Г×В):</span><strong id="dimText">0 × 0 × 0 мм</strong></div>
-                            <div class="stat-line"><span>Объём пластика:</span><strong id="volText">0 см³</strong></div>
+                            <div class="stat-line"><span>Объём геометрии:</span><strong id="volText">0 см³</strong></div>
                             <div class="stat-line"><span>Расчётный вес:</span><strong id="weightText">0 г</strong></div>
                             <div class="stat-line"><span>Примерное время:</span><strong id="timeText">0 мин</strong></div>
                             <div class="price-total">Печать: <span id="totalPriceText">0</span> ₽</div>
-                            <small id="subNote" style="color: #64748b;">Самовывоз — 0 ₽ (минимальный заказ 150 ₽)</small>
+                            <small id="subNote" style="color: #94a3b8;">Самовывоз — 0 ₽ (минимальный заказ 150 ₽)</small>
                         </div>
 
                         <div class="form-group">
@@ -219,7 +219,7 @@
 
             const controls = new THREE.OrbitControls(camera, renderer.domElement);
             controls.enableDamping = true;
-            controls.target.set(0, 40, 0);
+            controls.target.set(0, 45, 0);
 
             scene.add(new THREE.AmbientLight(0xffffff, 0.65));
             const dirLight = new THREE.DirectionalLight(0x00d2ff, 0.9);
@@ -284,10 +284,10 @@
                 const density = parseFloat(opt.dataset.density);
 
                 const delOpt = deliverySelect.options[deliverySelect.selectedIndex];
-                const delCost = parseFloat(delOpt.dataset.cost);
-                document.getElementById('subNote').textContent = delCost === 0
+                const isPickup = delOpt.dataset.type === 'pickup';
+                document.getElementById('subNote').textContent = isPickup
                     ? 'Самовывоз — 0 ₽ (минимальный заказ 150 ₽)'
-                    : 'Доставка оплачивается отдельно ~' + delCost + ' ₽ (минимальный заказ 150 ₽)';
+                    : 'Доставка оценивается отдельно (минимальный заказ 150 ₽)';
 
                 if (modelVolumeCm3 <= 0) {
                     document.getElementById('volText').textContent = '0 см³';
@@ -297,12 +297,12 @@
                     return;
                 }
 
-                const effectiveFill = 0.28 + 0.72 * (infill / 100);
-                const plasticCm3 = modelVolumeCm3 * effectiveFill;
+                const fillRatio = 0.55 + 0.45 * (infill / 100);
+                const plasticCm3 = modelVolumeCm3 * fillRatio;
                 const weightGrams = Math.max(0.5, plasticCm3 * density);
                 const rawPrice = Math.round(weightGrams * pricePerGram);
                 const finalPrice = Math.max(150, rawPrice);
-                const estMinutes = Math.max(15, Math.round(weightGrams * 2.4));
+                const estMinutes = Math.max(20, Math.round(weightGrams * 3.8));
 
                 document.getElementById('volText').textContent = plasticCm3.toFixed(1) + ' см³';
                 document.getElementById('weightText').textContent = weightGrams.toFixed(1) + ' г';
@@ -332,15 +332,17 @@
                 reader.onload = (ev) => {
                     const loader = new THREE.STLLoader();
                     const geometry = loader.parse(ev.target.result);
+
+                    geometry.rotateX(-Math.PI / 2);
                     geometry.computeVertexNormals();
                     geometry.computeBoundingBox();
 
                     if (currentMesh) scene.remove(currentMesh);
 
                     const bbox = geometry.boundingBox;
-                    const sizeX = bbox.max.x - bbox.min.x;
-                    const sizeY = bbox.max.y - bbox.min.y;
-                    const sizeZ = bbox.max.z - bbox.min.z;
+                    const widthX = bbox.max.x - bbox.min.x;
+                    const heightY = bbox.max.y - bbox.min.y;
+                    const depthZ = bbox.max.z - bbox.min.z;
 
                     const centerX = (bbox.max.x + bbox.min.x) / 2;
                     const centerZ = (bbox.max.z + bbox.min.z) / 2;
@@ -350,10 +352,10 @@
                     currentMesh = new THREE.Mesh(geometry, material);
                     scene.add(currentMesh);
 
-                    currentDimStr = sizeX.toFixed(1) + ' × ' + sizeZ.toFixed(1) + ' × ' + sizeY.toFixed(1) + ' мм';
+                    currentDimStr = widthX.toFixed(1) + ' × ' + depthZ.toFixed(1) + ' × ' + heightY.toFixed(1) + ' мм';
                     document.getElementById('dimText').textContent = currentDimStr;
 
-                    const oversize = sizeX > 220 || sizeZ > 220 || sizeY > 250;
+                    const oversize = widthX > 220 || depthZ > 220 || heightY > 250;
                     document.getElementById('sizeWarning').style.display = oversize ? 'block' : 'none';
 
                     modelVolumeCm3 = computeVolume(geometry);
@@ -403,5 +405,7 @@
             });
         })();
     </script>
+</body>
+</html>
 </body>
 </html>
