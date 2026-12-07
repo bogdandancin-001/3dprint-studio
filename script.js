@@ -114,9 +114,45 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const ctaBtn = headerContainer.querySelector('.btn');
     headerContainer.insertBefore(burger, ctaBtn || null);
+    if (ctaBtn) {
+    const mobileCta = ctaBtn.cloneNode(true);
+    mobileCta.classList.add('mobile-menu-cta');
+    nav.appendChild(mobileCta);
+                }
+    burger.addEventListener('click', () => {
+        const isOpen = nav.classList.toggle('open');
+        burger.innerHTML = isOpen ? '✕' : '☰';
+    });
+});
+document.addEventListener('DOMContentLoaded', () => {
+    const headerContainer = document.querySelector('header .container');
+    const nav = document.querySelector('header nav');
+    if (!headerContainer || !nav || headerContainer.querySelector('.burger-btn')) return;
+
+    const burger = document.createElement('button');
+    burger.className = 'burger-btn';
+    burger.setAttribute('aria-label', 'Открыть меню');
+    burger.innerHTML = '☰';
+
+    const ctaBtn = headerContainer.querySelector('.btn');
+    headerContainer.insertBefore(burger, ctaBtn || null);
+
+    if (ctaBtn) {
+        const mobileCta = ctaBtn.cloneNode(true);
+        mobileCta.classList.add('mobile-menu-cta');
+        mobileCta.style.display = 'none';
+        nav.appendChild(mobileCta);
+    }
 
     burger.addEventListener('click', () => {
         const isOpen = nav.classList.toggle('open');
         burger.innerHTML = isOpen ? '✕' : '☰';
+    });
+
+    nav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            nav.classList.remove('open');
+            burger.innerHTML = '☰';
+        });
     });
 });
