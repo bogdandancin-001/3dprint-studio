@@ -3,23 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Портфолио работ 3DPrint Studio в Венёве (Тульская область). Профессиональная 3D-печать на заказ из PLA, PETG, TPU пластиков. Наши проекты и работы.">
-    <meta name="keywords" content="3D-печать на заказ, Венёв, Тульская область, печать PLA PETG TPU, онлайн 3D-калькулятор">
+    <meta name="description" content="Портфолио работ 3DPrint Studio в Венёвском районе (Тульская область). Примеры 3D-печати из PETG, PLA и TPU.">
+    <meta name="keywords" content="3D-печать на заказ, Венёв, Тульская область, печать PLA PETG TPU, портфолио 3D печати">
     <title>Наши проекты | 3DPrint Studio</title>
     <link rel="stylesheet" href="style.css">
     <style>
-        .projects-page { padding: 140px 0 100px; }
-        .filter-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
-        .filter-btn { padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.03); color: #cbd5e1; cursor: pointer; font-weight: 600; transition: 0.25s; }
+        .projects-page { padding: 116px 0 90px; }
+        .filter-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 24px 0 32px; }
+        .filter-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.03); color: #cbd5e1; cursor: pointer; font-size: 13.5px; font-weight: 600; transition: 0.2s; }
         .filter-btn:hover, .filter-btn.active { background: #00d2ff; color: #090b10; border-color: #00d2ff; }
-        .mat-tag { display: inline-block; font-size: 12px; font-weight: 700; color: #00d2ff; background: rgba(0, 210, 255, 0.12); padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; }
+        .mat-tag { display: inline-block; font-size: 12px; font-weight: 600; color: #00d2ff; background: rgba(0, 210, 255, 0.12); padding: 3px 9px; border-radius: 6px; margin-top: 12px; }
+        @media (max-width: 900px) { .projects-page { padding: 98px 0 60px; } }
     </style>
 </head>
 <body>
 
     <header>
         <div class="container">
-            <div class="logo">3D<span>Print</span></div>
+            <a href="index.html" class="logo">3D<span>Print</span></a>
             <nav>
                 <ul>
                     <li><a href="index.html">Главная</a></li>
@@ -37,6 +38,7 @@
         <section class="projects-page">
             <div class="container">
                 <h1 class="section-title">Наши проекты</h1>
+                <p class="section-subtitle">Типовые задачи, которые решаем с помощью FDM-печати из разных материалов</p>
 
                 <div class="filter-bar">
                     <button type="button" class="filter-btn active" data-filter="all">Все работы</button>
@@ -48,44 +50,44 @@
                 <div class="projects-grid">
                     <div class="project-item reveal" data-category="PETG">
                         <img src="img/work1.svg" alt="Шестерня редуктора из PETG">
-                        <span class="mat-tag">Материал: PETG</span>
+                        <span class="mat-tag">PETG</span>
                         <h3>Шестерня редуктора</h3>
-                        <p><strong>Задача:</strong> Создание износостойкого механического узла для передачи крутящего момента.<br><strong>Результат:</strong> Точная деталь с высокой прочностью на разрыв.</p>
+                        <p><strong>Задача:</strong> Восстановить или собрать узел передачи крутящего момента.<br><strong>Результат:</strong> Ровный профиль зуба и высокая прочность на срез.</p>
                     </div>
 
                     <div class="project-item reveal" data-category="PETG">
                         <img src="img/work2.svg" alt="Корпус для электроники и FPV">
-                        <span class="mat-tag">Материал: PETG</span>
+                        <span class="mat-tag">PETG</span>
                         <h3>Корпус для электроники / FPV</h3>
-                        <p><strong>Задача:</strong> Защита внутренних компонентов от ударов и вибраций.<br><strong>Результат:</strong> Надёжный кастомный корпус, идеально подогнанный под размеры модулей.</p>
+                        <p><strong>Задача:</strong> Закрыть плату и разъёмы от пыли, ударов и вибраций.<br><strong>Результат:</strong> Компактный корпус с точными посадочными местами.</p>
                     </div>
 
                     <div class="project-item reveal" data-category="TPU">
                         <img src="img/work3.svg" alt="Гибкий демпфер и прокладка TPU">
-                        <span class="mat-tag">Материал: TPU</span>
+                        <span class="mat-tag">TPU</span>
                         <h3>Гибкий демпфер / Прокладка</h3>
-                        <p><strong>Задача:</strong> Поглощение вибраций в техническом узле.<br><strong>Результат:</strong> Эластичный элемент, который эффективно гасит колебания.</p>
+                        <p><strong>Задача:</strong> Снизить вибрацию и защитить кромки узла.<br><strong>Результат:</strong> Эластичная деталь, которая сжимается без растрескивания.</p>
                     </div>
 
                     <div class="project-item reveal" data-category="PETG">
-                        <img src="img/work1.svg" alt="Кронштейн для авто и быта">
-                        <span class="mat-tag">Материал: PETG</span>
-                        <h3>Кронштейн для авто и быта</h3>
-                        <p><strong>Задача:</strong> Изготовление прочного крепления для установки аксессуаров.<br><strong>Результат:</strong> Устойчивая деталь, способная выдерживать постоянную нагрузку.</p>
+                        <img src="img/work1.svg" alt="Кронштейн для техники и быта">
+                        <span class="mat-tag">PETG</span>
+                        <h3>Кронштейн и крепление</h3>
+                        <p><strong>Задача:</strong> Зафиксировать модуль, датчик или аксессуар на месте.<br><strong>Результат:</strong> Надёжный держатель под нужный крепёж и нагрузку.</p>
                     </div>
 
                     <div class="project-item reveal" data-category="PLA">
-                        <img src="img/work3.svg" alt="Архитектурный макет из PLA">
-                        <span class="mat-tag">Материал: PLA</span>
-                        <h3>Архитектурный макет</h3>
-                        <p><strong>Задача:</strong> Визуализация проекта здания в уменьшенном масштабе.<br><strong>Результат:</strong> Детализированная модель с чётко выраженными архитектурными формами.</p>
+                        <img src="img/work3.svg" alt="Макет и прототип из PLA">
+                        <span class="mat-tag">PLA</span>
+                        <h3>Макет и прототип</h3>
+                        <p><strong>Задача:</strong> Быстро проверить форму, эргономику и собираемость до серии.<br><strong>Результат:</strong> Чёткая геометрия для примерки и презентации.</p>
                     </div>
 
                     <div class="project-item reveal" data-category="PLA">
-                        <img src="img/work2.svg" alt="Органайзер для инструмента">
-                        <span class="mat-tag">Материал: PLA</span>
-                        <h3>Органайзер для инструмента</h3>
-                        <p><strong>Задача:</strong> Систематизация рабочего пространства в мастерской.<br><strong>Результат:</strong> Удобная система хранения, адаптированная под конкретный набор инструментов.</p>
+                        <img src="img/work2.svg" alt="Органайзер для мастерской">
+                        <span class="mat-tag">PLA</span>
+                        <h3>Органайзер для мелочей</h3>
+                        <p><strong>Задача:</strong> Упорядочить крепёж, кабели, оснастку или инструменты.<br><strong>Результат:</strong> Удобные ячейки под конкретный набор вещей.</p>
                     </div>
                 </div>
             </div>
