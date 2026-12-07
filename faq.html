@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Частые вопросы о 3D-печати в 3DPrint Studio: выбор пластика PLA, PETG, TPU, подготовка STL-моделей, сроки, оплата и доставка по РФ.">
+    <title>Частые вопросы (FAQ) | 3DPrint Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .faq-page { padding: 140px 0 100px; }
+        .faq-subtitle { text-align: center; color: #94a3b8; max-width: 640px; margin: 0 auto 44px; line-height: 1.6; }
+        .faq-accordion { max-width: 820px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+        .faq-acc-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; overflow: hidden; transition: border-color 0.25s; }
+        .faq-acc-item[open] { border-color: rgba(0, 210, 255, 0.35); background: rgba(0, 210, 255, 0.03); }
+        .faq-acc-item summary { padding: 20px 24px; font-weight: 600; font-size: 16px; color: #fff; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+        .faq-acc-item summary::-webkit-details-marker { display: none; }
+        .faq-acc-item summary::after { content: '+'; font-size: 22px; color: #00d2ff; font-weight: 400; transition: transform 0.25s; }
+        .faq-acc-item[open] summary::after { transform: rotate(45deg); }
+        .faq-acc-body { padding: 0 24px 22px; color: #94a3b8; font-size: 15px; line-height: 1.65; }
+        .faq-cta { max-width: 820px; margin: 48px auto 0; background: rgba(0, 210, 255, 0.06); border: 1px solid rgba(0, 210, 255, 0.2); border-radius: 20px; padding: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">3D<span>Print</span></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="projects.html">Проекты</a></li>
+                    <li><a href="calculator.html">3D-Калькулятор</a></li>
+                    <li><a href="about.html">О мастерской</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                </ul>
+            </nav>
+            <a href="calculator.html" class="btn">Заказать печать</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="faq-page">
+            <div class="container">
+                <h1 class="section-title">Частые вопросы</h1>
+                <p class="faq-subtitle">Собрали ответы на всё, что обычно спрашивают перед заказом 3D-печати: от выбора пластика до доставки готовой детали.</p>
+
+                <div class="faq-accordion">
+                    <details class="faq-acc-item" open>
+                        <summary>Какой пластик выбрать для улицы или механизмов?</summary>
+                        <div class="faq-acc-body">
+                            Для функциональных деталей, шестерён, креплений и использования на улице рекомендуем <strong>PETG (от 10 ₽/г)</strong> — он ударопрочный, не боится влаги и перепадов температур. Для макетов и декора внутри помещения подойдёт <strong>PLA (от 8 ₽/г)</strong>, а если нужна гибкость (демпферы, прокладки, бамперы) — используйте <strong>TPU (от 18 ₽/г)</strong>.
+                        </div>
+                    </details>
+
+                    <details class="faq-acc-item">
+                        <summary>Что делать, если моя деталь больше области печати (220×220×250 мм)?</summary>
+                        <div class="faq-acc-body">
+                            Не проблема! Мы можем аккуратно разделить крупную модель на несколько частей с технологическими пазами или штифтами для последующей прочной сборки, либо предложить пропорциональное масштабирование под стол Creality Ender-3 V3 SE.
+                        </div>
+                    </details>
+
+                    <details class="faq-acc-item">
+                        <summary>Можно ли заказать 3D-моделирование, если у меня нет готового файла?</summary>
+                        <div class="faq-acc-body">
+                            Да, проектируем 3D-модели под ключ. Просто опишите задачу, прикрепите эскиз с размерами или фото сломанной детали в разделе <a href="contact.html" style="color: #00d2ff;">«Контакты»</a> — подготовим модель для печати и согласуем её перед запуском.
+                        </div>
+                    </details>
+
+                    <details class="faq-acc-item">
+                        <summary>Как рассчитывается стоимость и почему минимальный заказ 150 ₽?</summary>
+                        <div class="faq-acc-body">
+                            Стоимость зависит от веса пластика (с учётом толщины стенок и выбранного процента заполнения) и типа материала: PLA — 8 ₽/г, PETG — 10 ₽/г, TPU — 18 ₽/г. Минимальный порог 150 ₽ покрывает подготовку модели в слайсере, калибровку и запуск принтера даже для совсем мелких деталей весом в пару грамм.
+                        </div>
+                    </details>
+
+                    <details class="faq-acc-item">
+                        <summary>Как происходит оплата и как я увижу результат перед отправкой?</summary>
+                        <div class="faq-acc-body">
+                            После проверки файла и согласования итоговой стоимости вносится предоплата. Как только печать завершится, мы пришлём вам чёткие фотографии готового изделия с разных ракурсов для проверки перед упаковкой и отправкой.
+                        </div>
+                    </details>
+
+                    <details class="faq-acc-item">
+                        <summary>Каковы сроки печати и способы получения?</summary>
+                        <div class="faq-acc-body">
+                            Простые детали обычно готовы в течение <strong>1–2 дней</strong>, крупные или серийные заказы обсуждаются индивидуально. Забрать заказ можно бесплатно самовывозом (Тульская обл., Венёвский р-н, д. Дедиловские Выселки) или получить через <strong>СДЭК, Почту России и Яндекс Доставку</strong>.
+                        </div>
+                    </details>
+                </div>
+
+                <div class="faq-cta">
+                    <div>
+                        <h3 style="margin-bottom: 6px;">Уже есть готовый .STL файл?</h3>
+                        <p style="color: #94a3b8; font-size: 14px; margin: 0;">Загрузите модель в 3D-калькулятор, чтобы проверить габариты и сразу узнать цену.</p>
+                    </div>
+                    <a href="calculator.html" class="btn">Перейти в 3D-калькулятор</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 3DPrint Studio. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
