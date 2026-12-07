@@ -106,11 +106,11 @@
 
                         <div class="stats-box">
                             <div class="stat-line"><span>Габариты (Ш×Г×В):</span><strong id="dimText">0 × 0 × 0 мм</strong></div>
-                            <div class="stat-line"><span>Объём геометрии:</span><strong id="volText">0 см³</strong></div>
-                            <div class="stat-line"><span>Расчётный вес:</span><strong id="weightText">0 г</strong></div>
-                            <div class="stat-line"><span>Примерное время:</span><strong id="timeText">0 мин</strong></div>
-                            <div class="price-total">Печать: <span id="totalPriceText">0</span> ₽</div>
-                            <small id="subNote" style="color: #94a3b8;">Самовывоз — 0 ₽ (минимальный заказ 150 ₽)</small>
+                            <div class="stat-line"><span>Объём сетки:</span><strong id="volText">0 см³</strong></div>
+                            <div class="stat-line"><span>Оценка веса:</span><strong id="weightText">0 г</strong></div>
+                            <div class="stat-line"><span>Оценка времени:</span><strong id="timeText">0 мин</strong></div>
+                            <div class="price-total">От: <span id="totalPriceText">0</span> ₽</div>
+                            <small id="subNote" style="color: #94a3b8;">Предварительная оценка (мин. заказ 150 ₽). Самовывоз — 0 ₽.</small>
                         </div>
 
                         <div class="form-group">
@@ -170,9 +170,9 @@
                     </details>
 
                     <details class="calc-faq-item">
-                        <summary>Насколько точен расчёт в калькуляторе?</summary>
+                        <summary>Почему точная цена считается в слайсере?</summary>
                         <div class="calc-faq-body">
-                            Калькулятор прикидывает объём геометрии и вес пластика. Итоговая цена может немного измениться после проверки модели в слайсере (если понадобятся поддержки под нависающие свесы или сложная ориентация) — финальную сумму всегда согласуем до печати.
+                            Калькулятор даёт ориентир по геометрии STL. Реальный вес и время печати зависят от настроек слайсера (4 стенки 1.6 мм, поддержки, заполнение) и подтверждаются перед запуском.
                         </div>
                     </details>
 
@@ -286,8 +286,8 @@
                 const delOpt = deliverySelect.options[deliverySelect.selectedIndex];
                 const isPickup = delOpt.dataset.type === 'pickup';
                 document.getElementById('subNote').textContent = isPickup
-                    ? 'Самовывоз — 0 ₽ (минимальный заказ 150 ₽)'
-                    : 'Доставка оценивается отдельно (минимальный заказ 150 ₽)';
+                    ? 'Предварительная оценка (мин. заказ 150 ₽). Самовывоз — 0 ₽.'
+                    : 'Предварительная оценка (мин. заказ 150 ₽). Доставка оценивается отдельно.';
 
                 if (modelVolumeCm3 <= 0) {
                     document.getElementById('volText').textContent = '0 см³';
@@ -297,14 +297,14 @@
                     return;
                 }
 
-                const fillRatio = 0.55 + 0.45 * (infill / 100);
-                const plasticCm3 = modelVolumeCm3 * fillRatio;
-                const weightGrams = Math.max(0.5, plasticCm3 * density);
+                // Учитываем 4 стенки (1.6 мм), поддержки и заполнение по профилю слайсера
+                const shellAndSupportFactor = 2.6 + 1.4 * (infill / 100);
+                const weightGrams = Math.max(1, modelVolumeCm3 * shellAndSupportFactor * density);
                 const rawPrice = Math.round(weightGrams * pricePerGram);
                 const finalPrice = Math.max(150, rawPrice);
-                const estMinutes = Math.max(20, Math.round(weightGrams * 3.8));
+                const estMinutes = Math.max(25, Math.round(weightGrams * 5.8));
 
-                document.getElementById('volText').textContent = plasticCm3.toFixed(1) + ' см³';
+                document.getElementById('volText').textContent = modelVolumeCm3.toFixed(1) + ' см³';
                 document.getElementById('weightText').textContent = weightGrams.toFixed(1) + ' г';
                 document.getElementById('timeText').textContent = estMinutes >= 60
                     ? Math.floor(estMinutes / 60) + ' ч ' + (estMinutes % 60) + ' мин'
@@ -332,30 +332,30 @@
                 reader.onload = (ev) => {
                     const loader = new THREE.STLLoader();
                     const geometry = loader.parse(ev.target.result);
-
-                    geometry.rotateX(-Math.PI / 2);
                     geometry.computeVertexNormals();
                     geometry.computeBoundingBox();
 
                     if (currentMesh) scene.remove(currentMesh);
 
                     const bbox = geometry.boundingBox;
-                    const widthX = bbox.max.x - bbox.min.x;
-                    const heightY = bbox.max.y - bbox.min.y;
-                    const depthZ = bbox.max.z - bbox.min.z;
+                    const sizeX = bbox.max.x - bbox.min.x;
+                    const sizeY = bbox.max.y - bbox.min.y;
+                    const sizeZ = bbox.max.z - bbox.min.z;
 
                     const centerX = (bbox.max.x + bbox.min.x) / 2;
+                    const centerY = (bbox.max.y + bbox.min.y) / 2;
                     const centerZ = (bbox.max.z + bbox.min.z) / 2;
-                    geometry.translate(-centerX, -bbox.min.y, -centerZ);
+                    geometry.translate(-centerX, -centerY, -centerZ);
 
                     const material = new THREE.MeshStandardMaterial({ color: 0x00d2ff, roughness: 0.35, metalness: 0.15 });
                     currentMesh = new THREE.Mesh(geometry, material);
+                    currentMesh.position.y = sizeY / 2;
                     scene.add(currentMesh);
 
-                    currentDimStr = widthX.toFixed(1) + ' × ' + depthZ.toFixed(1) + ' × ' + heightY.toFixed(1) + ' мм';
+                    currentDimStr = sizeX.toFixed(1) + ' × ' + sizeY.toFixed(1) + ' × ' + sizeZ.toFixed(1) + ' мм';
                     document.getElementById('dimText').textContent = currentDimStr;
 
-                    const oversize = widthX > 220 || depthZ > 220 || heightY > 250;
+                    const oversize = sizeX > 220 || sizeY > 220 || sizeZ > 250;
                     document.getElementById('sizeWarning').style.display = oversize ? 'block' : 'none';
 
                     modelVolumeCm3 = computeVolume(geometry);
@@ -405,7 +405,5 @@
             });
         })();
     </script>
-</body>
-</html>
 </body>
 </html>
