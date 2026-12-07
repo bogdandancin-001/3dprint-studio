@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Портфолио работ 3DPrint Studio в Венёве (Тульская область). Профессиональная 3D-печать на заказ из PLA, PETG, TPU пластиков. Наши проекты и работы.">
+    <meta name="keywords" content="3D-печать на заказ, Венёв, Тульская область, печать PLA PETG TPU, онлайн 3D-калькулятор">
+    <title>Наши проекты | 3DPrint Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .projects-page { padding: 140px 0 100px; }
+        .filter-bar { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+        .filter-btn { padding: 10px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.03); color: #cbd5e1; cursor: pointer; font-weight: 600; transition: 0.25s; }
+        .filter-btn:hover, .filter-btn.active { background: #00d2ff; color: #090b10; border-color: #00d2ff; }
+        .mat-tag { display: inline-block; font-size: 12px; font-weight: 700; color: #00d2ff; background: rgba(0, 210, 255, 0.12); padding: 4px 10px; border-radius: 6px; margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">3D<span>Print</span></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="projects.html">Проекты</a></li>
+                    <li><a href="calculator.html">3D-Калькулятор</a></li>
+                    <li><a href="about.html">О мастерской</a></li>
+                    <li><a href="contact.html">Контакты</a></li>
+                </ul>
+            </nav>
+            <a href="calculator.html" class="btn">Заказать печать</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="projects-page">
+            <div class="container">
+                <h1 class="section-title">Наши проекты</h1>
+
+                <div class="filter-bar">
+                    <button type="button" class="filter-btn active" data-filter="all">Все работы</button>
+                    <button type="button" class="filter-btn" data-filter="PETG">PETG (Прочные)</button>
+                    <button type="button" class="filter-btn" data-filter="PLA">PLA (Макеты и быт)</button>
+                    <button type="button" class="filter-btn" data-filter="TPU">TPU (Гибкие)</button>
+                </div>
+
+                <div class="projects-grid">
+                    <div class="project-item reveal" data-category="PETG">
+                        <img src="img/work1.svg" alt="Шестерня редуктора из PETG">
+                        <span class="mat-tag">Материал: PETG</span>
+                        <h3>Шестерня редуктора</h3>
+                        <p><strong>Задача:</strong> Создание износостойкого механического узла для передачи крутящего момента.<br><strong>Результат:</strong> Точная деталь с высокой прочностью на разрыв.</p>
+                    </div>
+
+                    <div class="project-item reveal" data-category="PETG">
+                        <img src="img/work2.svg" alt="Корпус для электроники и FPV">
+                        <span class="mat-tag">Материал: PETG</span>
+                        <h3>Корпус для электроники / FPV</h3>
+                        <p><strong>Задача:</strong> Защита внутренних компонентов от ударов и вибраций.<br><strong>Результат:</strong> Надёжный кастомный корпус, идеально подогнанный под размеры модулей.</p>
+                    </div>
+
+                    <div class="project-item reveal" data-category="TPU">
+                        <img src="img/work3.svg" alt="Гибкий демпфер и прокладка TPU">
+                        <span class="mat-tag">Материал: TPU</span>
+                        <h3>Гибкий демпфер / Прокладка</h3>
+                        <p><strong>Задача:</strong> Поглощение вибраций в техническом узле.<br><strong>Результат:</strong> Эластичный элемент, который эффективно гасит колебания.</p>
+                    </div>
+
+                    <div class="project-item reveal" data-category="PETG">
+                        <img src="img/work1.svg" alt="Кронштейн для авто и быта">
+                        <span class="mat-tag">Материал: PETG</span>
+                        <h3>Кронштейн для авто и быта</h3>
+                        <p><strong>Задача:</strong> Изготовление прочного крепления для установки аксессуаров.<br><strong>Результат:</strong> Устойчивая деталь, способная выдерживать постоянную нагрузку.</p>
+                    </div>
+
+                    <div class="project-item reveal" data-category="PLA">
+                        <img src="img/work3.svg" alt="Архитектурный макет из PLA">
+                        <span class="mat-tag">Материал: PLA</span>
+                        <h3>Архитектурный макет</h3>
+                        <p><strong>Задача:</strong> Визуализация проекта здания в уменьшенном масштабе.<br><strong>Результат:</strong> Детализированная модель с чётко выраженными архитектурными формами.</p>
+                    </div>
+
+                    <div class="project-item reveal" data-category="PLA">
+                        <img src="img/work2.svg" alt="Органайзер для инструмента">
+                        <span class="mat-tag">Материал: PLA</span>
+                        <h3>Органайзер для инструмента</h3>
+                        <p><strong>Задача:</strong> Систематизация рабочего пространства в мастерской.<br><strong>Результат:</strong> Удобная система хранения, адаптированная под конкретный набор инструментов.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 3DPrint Studio. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
