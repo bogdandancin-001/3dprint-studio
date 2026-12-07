@@ -394,3 +394,64 @@ footer {
     font-size: 15px;
     line-height: 1.6;
 }
+/* Мобильная адаптация и бургер-меню */
+.burger-btn {
+    display: none;
+    background: none;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    font-size: 22px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+@media (max-width: 850px) {
+    header .container {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .burger-btn {
+        display: block;
+        margin-left: auto;
+    }
+
+    header .btn {
+        display: none;
+    }
+
+    header nav {
+        display: none;
+        width: 100%;
+        background: #0d111a;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 14px;
+        margin-top: 6px;
+    }
+
+    header nav.open {
+        display: block;
+    }
+
+    header nav ul {
+        flex-direction: column;
+        gap: 12px;
+        align-items: flex-start;
+    }
+
+    h1, .section-title {
+        font-size: 26px !important;
+        line-height: 1.25;
+    }
+
+    .hero {
+        padding: 120px 0 60px !important;
+    }
+
+    .calc-section {
+        padding: 110px 0 60px !important;
+    }
+}
