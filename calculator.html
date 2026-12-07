@@ -107,10 +107,10 @@
                         <div class="stats-box">
                             <div class="stat-line"><span>Габариты (Ш×Г×В):</span><strong id="dimText">0 × 0 × 0 мм</strong></div>
                             <div class="stat-line"><span>Объём сетки:</span><strong id="volText">0 см³</strong></div>
-                            <div class="stat-line"><span>Оценка веса:</span><strong id="weightText">0 г</strong></div>
+                            <div class="stat-line"><span>Оценка веса детали:</span><strong id="weightText">0 г</strong></div>
                             <div class="stat-line"><span>Оценка времени:</span><strong id="timeText">0 мин</strong></div>
                             <div class="price-total">От: <span id="totalPriceText">0</span> ₽</div>
-                            <small id="subNote" style="color: #94a3b8;">Предварительная оценка (мин. заказ 150 ₽). Самовывоз — 0 ₽.</small>
+                            <small id="subNote" style="color: #94a3b8;">Без учёта поддержек (мин. заказ 150 ₽). Самовывоз — 0 ₽.</small>
                         </div>
 
                         <div class="form-group">
@@ -170,9 +170,9 @@
                     </details>
 
                     <details class="calc-faq-item">
-                        <summary>Почему точная цена считается в слайсере?</summary>
+                        <summary>Считает ли калькулятор поддержки?</summary>
                         <div class="calc-faq-body">
-                            Калькулятор даёт ориентир по геометрии STL. Реальный вес и время печати зависят от настроек слайсера (4 стенки 1.6 мм, поддержки, заполнение) и подтверждаются перед запуском.
+                            Нет, калькулятор считает только саму деталь (4 стенки по 1.6 мм и выбранное заполнение). Если у модели есть нависания и понадобятся поддержки, мы проверим их в слайсере и согласуем итоговую стоимость перед печатью.
                         </div>
                     </details>
 
@@ -286,8 +286,8 @@
                 const delOpt = deliverySelect.options[deliverySelect.selectedIndex];
                 const isPickup = delOpt.dataset.type === 'pickup';
                 document.getElementById('subNote').textContent = isPickup
-                    ? 'Предварительная оценка (мин. заказ 150 ₽). Самовывоз — 0 ₽.'
-                    : 'Предварительная оценка (мин. заказ 150 ₽). Доставка оценивается отдельно.';
+                    ? 'Без учёта поддержек (мин. заказ 150 ₽). Самовывоз — 0 ₽.'
+                    : 'Без учёта поддержек (мин. заказ 150 ₽). Доставка оценивается отдельно.';
 
                 if (modelVolumeCm3 <= 0) {
                     document.getElementById('volText').textContent = '0 см³';
@@ -297,12 +297,12 @@
                     return;
                 }
 
-                // Учитываем 4 стенки (1.6 мм), поддержки и заполнение по профилю слайсера
-                const shellAndSupportFactor = 2.6 + 1.4 * (infill / 100);
-                const weightGrams = Math.max(1, modelVolumeCm3 * shellAndSupportFactor * density);
+                // Оценка только самой детали (4 стенки 1.6 мм + заполнение), без поддержек
+                const partFactor = 1.9 + 1.1 * (infill / 100);
+                const weightGrams = Math.max(1, modelVolumeCm3 * partFactor * density);
                 const rawPrice = Math.round(weightGrams * pricePerGram);
                 const finalPrice = Math.max(150, rawPrice);
-                const estMinutes = Math.max(25, Math.round(weightGrams * 5.8));
+                const estMinutes = Math.max(20, Math.round(weightGrams * 4.6));
 
                 document.getElementById('volText').textContent = modelVolumeCm3.toFixed(1) + ' см³';
                 document.getElementById('weightText').textContent = weightGrams.toFixed(1) + ' г';
